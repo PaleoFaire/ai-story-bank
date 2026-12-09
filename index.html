@@ -464,7 +464,10 @@ footer { border-top: 1px solid var(--hairline); margin-top: 56px; padding: 30px 
   .hero { padding-top: 44px; }
   .manifesto { grid-template-columns: 1fr; gap: 0; }
   .controls { top: 48px; }
-  .modal-backdrop { padding: 0; align-items: stretch; }
+  /* flex-start, not stretch: stretch pinned the story panel to exactly one screen
+     tall, so the rest of a long story spilled out over the dimmed page. With
+     min-height the panel still fills the screen and now grows with the story. */
+  .modal-backdrop { padding: 0; align-items: flex-start; }
   .modal { border-radius: 0; border-inline: none; min-height: 100%; }
   .mast-count { display: none; }
   .ledger div { flex: 1 1 45%; border-bottom: 1px solid var(--hairline); }
