@@ -41,7 +41,26 @@ operator's own published figures. Where a number was corrected, the story says s
 |---|---|
 | `index.html` | The whole site. Self-contained, no external requests, works offline. |
 | `stories.json` | The underlying data, so anyone can audit or reuse it. |
+| `feed.xml` | RSS feed of every story, newest additions first. Built by `build-feed.js`; don't edit by hand. |
+| `build-feed.js` | Rebuilds `feed.xml` from `stories.json`. Plain Node, no dependencies. |
 | `og-image.png` | Social share card. |
+
+## Story links
+
+Every story has a permanent link: the site address plus `#` and the story's id, for
+example `…/#casey-harrell`. Older links in the form `#s/casey-harrell` still work.
+The id is also the story's identity in the RSS feed, so never rename the id of a
+story that is already live.
+
+## Adding or changing a story
+
+1. Make the same change in `stories.json` and in the `STORIES` array inside
+   `index.html`. The two must match; `build-feed.js` refuses to run if they don't.
+2. Give a new story an `"added": "YYYY-MM-DD"` field. Stories without one are dated
+   by the first commit of `stories.json` that contains them, so the script never
+   guesses a date.
+3. Run `node build-feed.js` and commit `feed.xml` with the change.
+   `node build-feed.js --check` says whether the feed is out of date.
 
 ## Corrections
 

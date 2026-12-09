@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 NEW="https://stories.rationaloptimistsociety.com"
 OLD="https://paleofaire.github.io/ai-story-bank"
 printf 'stories.rationaloptimistsociety.com\n' > CNAME
-for f in index.html robots.txt sitemap.xml README.md; do
+for f in index.html robots.txt sitemap.xml README.md feed.xml; do
   [ -f "$f" ] && /usr/bin/sed -i '' "s|$OLD|$NEW|g" "$f"
 done
 git add -A && git commit -q -m "Switch to stories.rationaloptimistsociety.com" && git push -q origin main
