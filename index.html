@@ -21,6 +21,8 @@
 <meta name="twitter:title" content="The AI Story Bank">
 <meta name="twitter:description" content="149 true, sourced stories of AI doing something good. It happened. It's measured. It has receipts.">
 <meta name="twitter:image" content="https://paleofaire.github.io/ai-story-bank/og-image.png">
+<meta name="twitter:image:alt" content="The AI Story Bank — 149 true stories of AI doing something good">
+<link rel="alternate" type="application/rss+xml" title="The AI Story Bank: new stories" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23e0a422%22/></svg>">
 <style>
 /* ============ TOKENS ============ */
@@ -234,6 +236,8 @@ select.sort {
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--cc) 40%, var(--hairline)); }
+/* Cards are links (so each story has an address you can open or copy); keep them looking like cards. */
+a.card { color: inherit; text-decoration: none; }
 .card-top { display: flex; align-items: center; gap: 10px; }
 .entry-no { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .card-cat { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-2); }
@@ -328,6 +332,63 @@ select.sort {
   transition: opacity .2s, transform .2s; z-index: 60;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.modal-share { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--hairline); border-radius: 10px;
+  padding: 9px 14px; font: 500 13px var(--sans); color: var(--ink-2);
+}
+.share-btn svg { flex: none; }
+.share-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+
+/* ============ FEATURED ============ */
+.featured { padding: 34px 0 22px; }
+.feat-card {
+  display: flex; flex-direction: column; gap: 12px;
+  color: inherit; text-decoration: none; position: relative; overflow: hidden;
+  background: var(--card); border: 1px solid var(--hairline); border-radius: 16px;
+  padding: clamp(20px, 3.2vw, 32px); box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.feat-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--cc); }
+.feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--cc) 40%, var(--hairline)); }
+.feat-card .card-top { flex-wrap: wrap; row-gap: 6px; }
+.feat-label { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.feat-card h2 { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; letter-spacing: -0.012em; margin: 0; font-weight: 700; text-wrap: balance; max-width: 30em; }
+.feat-card .hook { margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.55; max-width: 62ch; }
+.feat-card .caveat { margin: 0; max-width: 62ch; }
+/* Long caveats are cut to four lines here; the story itself shows the whole thing. */
+.feat-card .caveat p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.feat-card .stat { margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--hairline); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.feat-card .stat .v { font-family: var(--mono); font-weight: 700; font-size: 30px; color: var(--gold); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.feat-card .stat .l { flex: 1 1 240px; font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+.feat-card .open-hint { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+.feat-card:hover .open-hint { color: var(--gold); }
+
+/* ============ ABOUT ============ */
+.about {
+  background: var(--card); border: 1px solid var(--hairline); border-radius: 14px;
+  padding: 24px 26px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+}
+.about-side { padding-right: 34px; }
+.about-main { padding-left: 34px; border-left: 1px dashed var(--hairline); }
+/* Two classes deep so it beats `.method h2`, which comes later in this sheet. */
+.method .about h2 { font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: 0; margin: 0 0 6px; }
+.about-checked { margin: 0 0 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.about-counts { display: flex; flex-direction: column; gap: 4px; }
+.about-counts div { display: flex; align-items: baseline; gap: 8px; }
+.about-counts .v { font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--gold); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.about-counts .l { font-size: 13.5px; color: var(--ink-2); }
+.about-main p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); max-width: 70ch; }
+.about-main p b { color: var(--ink); font-weight: 650; }
+.about-main p.about-links { margin: 0; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .about { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .about-side { padding: 0 0 16px; margin-bottom: 16px; border-bottom: 1px dashed var(--hairline); }
+  .about-main { padding-left: 0; border-left: none; }
+  .about-counts { flex-direction: row; flex-wrap: wrap; gap: 4px 24px; }
+}
 
 /* ============ METHOD ============ */
 .method { border-top: 1px solid var(--hairline); margin-top: 26px; padding: 52px 0 8px; }
@@ -403,7 +464,10 @@ footer { border-top: 1px solid var(--hairline); margin-top: 56px; padding: 30px 
   .hero { padding-top: 44px; }
   .manifesto { grid-template-columns: 1fr; gap: 0; }
   .controls { top: 48px; }
-  .modal-backdrop { padding: 0; align-items: stretch; }
+  /* flex-start, not stretch: stretch pinned the story panel to exactly one screen
+     tall, so the rest of a long story spilled out over the dimmed page. With
+     min-height the panel still fills the screen and now grows with the story. */
+  .modal-backdrop { padding: 0; align-items: flex-start; }
   .modal { border-radius: 0; border-inline: none; min-height: 100%; }
   .mast-count { display: none; }
   .ledger div { flex: 1 1 45%; border-bottom: 1px solid var(--hairline); }
@@ -447,6 +511,12 @@ footer { border-top: 1px solid var(--hairline); margin-top: 56px; padding: 30px 
   </div>
 </section>
 
+<section class="featured" id="featuredBox" aria-label="Featured story" hidden>
+  <div class="wrap">
+    <a class="feat-card" id="featCard" href="#" aria-haspopup="dialog"></a>
+  </div>
+</section>
+
 <section class="controls" id="controls">
   <div class="wrap">
     <div class="controls-row1">
@@ -472,6 +542,21 @@ footer { border-top: 1px solid var(--hairline); margin-top: 56px; padding: 30px 
 
 <section class="method">
   <div class="wrap">
+    <section class="about" aria-labelledby="aboutTitle">
+      <div class="about-side">
+        <h2 id="aboutTitle">About this bank</h2>
+        <p class="about-checked">Last checked <time datetime="2026-08-14">14 August 2026</time></p>
+        <div class="about-counts">
+          <div><span class="v" id="aboutStories">149</span><span class="l">stories</span></div>
+          <div><span class="v" id="aboutSources">412</span><span class="l">source links</span></div>
+          <div><span class="v" id="aboutCaveats">115</span><span class="l">caveats</span></div>
+        </div>
+      </div>
+      <div class="about-main">
+        <p><b>How a story gets in.</b> It must have happened: no demos, no promises. It must be measured against a baseline. And it must link to its sources, which means the paper, the regulator or the official record wherever one exists. We check every number against those sources and fix the story when they disagree. Where the evidence is thinner than the headline, a grey “What we’re careful about” note says so. Claims that fail the check stay out. Trials where AI fell short stay in.</p>
+        <p class="about-links">The whole bank as data: <a href="stories.json">stories.json</a> · New stories: <a href="feed.xml">RSS feed</a></p>
+      </div>
+    </section>
     <div class="subscribe-cta">
       <div>
         <div class="t">Get the next one before anyone else</div>
@@ -520,6 +605,16 @@ footer { border-top: 1px solid var(--hairline); margin-top: 56px; padding: 30px 
     <div class="caveat" id="mCaveatBox"><b>What we're careful about</b><p id="mCaveat"></p></div>
     <div class="prov-note" id="mProvBox"><b>How we sourced this</b><p id="mProv"></p></div>
     <div class="sources"><b id="mSrcHead">Receipts — check them yourself</b><ul id="mSources"></ul></div>
+    <div class="modal-share">
+      <button class="share-btn" id="copyLinkBottom" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        Copy link
+      </button>
+      <button class="share-btn" id="dealAnother" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c1.2 0 2.3.6 3 1.6l6 8.8c.7 1 1.8 1.6 3 1.6h3"/><path d="M3 18h3c1.2 0 2.3-.6 3-1.6l1.4-2"/><path d="M13.6 9.6 15 7.6c.7-1 1.8-1.6 3-1.6h3"/><path d="m18 3 3 3-3 3"/><path d="m18 15 3 3-3 3"/></svg>
+        Deal me another
+      </button>
+    </div>
     <p class="modal-sub">We find these one at a time, and check every number. <a class="sub-inline" href="https://rationaloptimistsociety.substack.com/subscribe" target="_blank" rel="noopener">Get new ones by email →</a></p>
     <div class="modal-nav">
       <button class="nav-btn" id="prevBtn" type="button"></button>
@@ -5494,6 +5589,25 @@ function sorted(list) {
 }
 function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } }
 const pad = (n) => String(n).padStart(2, "0");
+const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// A plain left click opens a story in place; cmd/ctrl/shift-click still opens the link in a new tab.
+const plainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+
+/* ---------- story links ---------- */
+// Every story's permanent address is the page address plus #<story id>, e.g. #casey-harrell.
+// Older links used #s/<story id>; those still open the story.
+function storyIdFromHash(hash) {
+  let id = (hash || "").replace(/^#/, "");
+  try { id = decodeURIComponent(id); } catch {}
+  if (id.startsWith("s/")) id = id.slice(2);
+  return STORIES.some(s => s.id === id) ? id : null;
+}
+// Copied links use the page's canonical address, so a link copied from a preview or a mirror points at the live site.
+function storyUrl(st) {
+  const canon = document.querySelector('link[rel="canonical"]');
+  const base = canon ? canon.href : location.origin + location.pathname;
+  return base.split("#")[0] + "#" + st.id;
+}
 
 /* ---------- render ---------- */
 function renderChips() {
@@ -5521,8 +5635,9 @@ function renderGrid() {
   }
   currentList.forEach((st, i) => {
     const c = CATS[st.cat];
-    const el = document.createElement("button");
-    el.className = "card"; el.type = "button";
+    // Each card is a real link to its story, so it can be opened in a new tab or copied.
+    const el = document.createElement("a");
+    el.className = "card"; el.href = "#" + st.id;
     el.style.setProperty("--cc", c.color);
     el.style.setProperty("--i", Math.min(i, 14));
     el.setAttribute("aria-haspopup", "dialog");
@@ -5536,7 +5651,8 @@ function renderGrid() {
       <p class="hook">${st.hook}</p>
       <div class="stat"><span class="v">${st.stat.v}</span><span class="l">${st.stat.l}</span></div>
       <div class="hint-row"><span class="open-hint">Read it + ${st.sources.length} receipt${st.sources.length > 1 ? "s" : ""} →</span>${st.provenance === "reported" ? '<span class="prov-tag">link pending</span>' : ""}</div>`;
-    el.onclick = () => openStory(i);
+    el.onclick = (e) => { if (plainClick(e)) { e.preventDefault(); openStory(i); } };
+    el.onkeydown = (e) => { if (e.key === " ") { e.preventDefault(); openStory(i); } };
     grid.appendChild(el);
   });
   const catLabel = activeCat === "all" ? "the whole bank" : CATS[activeCat].name;
@@ -5545,6 +5661,39 @@ function renderGrid() {
 
 function renderLedger() {
   $("mastCount").innerHTML = `<b>${STORIES.length}</b> STORIES · EVERY ONE SOURCE-CHECKED`;
+}
+
+/* ---------- featured story ---------- */
+// The story pinned above the bank. Put another story's id here to feature it, or "" to hide the box.
+// Best not to pick Nº 01 (casey-harrell): it is the first card in the grid, so it would show twice.
+const FEATURED_ID = "vesuvius-scrolls";
+function renderFeatured() {
+  const st = STORIES.find(s => s.id === FEATURED_ID);
+  if (!st) return;
+  const c = CATS[st.cat], n = st.sources.length;
+  const a = $("featCard");
+  a.href = "#" + st.id;
+  a.style.setProperty("--cc", c.color);
+  a.innerHTML = `
+    <div class="card-top">
+      <span class="feat-label">Featured story</span>
+      <span class="card-cat"><span class="dot" aria-hidden="true"></span>${escHtml(c.name)}</span>
+      <span class="card-year">${st.year}</span>
+    </div>
+    <h2>${escHtml(st.title)}</h2>
+    <p class="hook">${escHtml(st.hook)}</p>
+    ${st.caveat ? `<div class="caveat"><b>What we're careful about</b><p>${escHtml(st.caveat)}</p></div>` : ""}
+    <div class="stat"><span class="v">${escHtml(st.stat.v)}</span><span class="l">${escHtml(st.stat.l)}</span></div>
+    <span class="open-hint">Read it + ${n} receipt${n > 1 ? "s" : ""} →</span>`;
+  a.onclick = (e) => { if (plainClick(e)) { e.preventDefault(); openStoryById(st.id); } };
+  $("featuredBox").hidden = false;
+}
+
+/* ---------- about this bank ---------- */
+function renderAbout() {
+  $("aboutStories").textContent = STORIES.length;
+  $("aboutSources").textContent = STORIES.reduce((a, s) => a + s.sources.filter(x => x.url).length, 0);
+  $("aboutCaveats").textContent = STORIES.filter(s => s.caveat && s.caveat.trim()).length;
 }
 
 /* ---------- modal ---------- */
@@ -5584,7 +5733,7 @@ function openStory(idx, pushHash = true) {
     document.body.style.overflow = "hidden";
   }
   $("modal").scrollTop = 0; $("backdrop").scrollTop = 0;
-  if (pushHash) history.replaceState(null, "", "#s/" + st.id);
+  if (pushHash) history.replaceState(null, "", "#" + st.id);
   $("closeModal").focus({ preventScroll: true });
 }
 function closeStory() {
@@ -5593,6 +5742,16 @@ function closeStory() {
   openIdx = -1;
   history.replaceState(null, "", location.pathname + location.search);
   if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+// Opens a story by id. If the current search or category hides it, clears them first.
+function openStoryById(id, pushHash = true) {
+  let idx = currentList.findIndex(s => s.id === id);
+  if (idx < 0) {
+    activeCat = "all"; query = ""; $("q").value = "";
+    renderChips(); renderGrid();
+    idx = currentList.findIndex(s => s.id === id);
+  }
+  if (idx >= 0) openStory(idx, pushHash);
 }
 $("closeModal").onclick = closeStory;
 $("backdrop").addEventListener("click", (e) => { if (e.target === $("backdrop")) closeStory(); });
@@ -5604,33 +5763,68 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" && !$("prevBtn").disabled) openStory(openIdx - 1);
   if (e.key === "ArrowRight" && !$("nextBtn").disabled) openStory(openIdx + 1);
 });
-$("copyLink").onclick = async () => {
+async function copyStoryLink(e) {
   const st = currentList[openIdx]; if (!st) return;
-  const url = location.href.split("#")[0] + "#s/" + st.id;
-  try { await navigator.clipboard.writeText(url); showToast("Link copied — send it to a pessimist"); }
-  catch { showToast(url); }
-};
+  const url = storyUrl(st), btn = e && e.currentTarget;
+  let copied = false;
+  try { await navigator.clipboard.writeText(url); copied = true; }
+  catch {
+    // Some older and in-app browsers block the clipboard API; fall back to a hidden text box.
+    const ta = document.createElement("textarea");
+    ta.value = url; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { copied = document.execCommand("copy"); } catch {}
+    ta.remove();
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  if (copied) showToast("Link copied — send it to a pessimist");
+  else showToast(url, 6000);
+}
+$("copyLink").onclick = copyStoryLink;
+$("copyLinkBottom").onclick = copyStoryLink;
 let toastT;
-function showToast(msg) {
+function showToast(msg, ms = 2200) {
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms);
 }
 
 /* ---------- controls ---------- */
 $("q").addEventListener("input", (e) => { query = norm(e.target.value.trim()); renderGrid(); });
 $("sort").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
-$("surprise").onclick = () => {
+// "Deal me a story" deals from a shuffled deck of the whole bank, so no story
+// comes round again until every story has been dealt once.
+let deck = [];
+function nextFromDeck() {
+  if (!deck.length) {
+    deck = STORIES.map(s => s.id);
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+  return deck.pop();
+}
+function dealStory() {
+  const showing = openIdx >= 0 ? currentList[openIdx]?.id : null;
+  let id = nextFromDeck();
+  if (id === showing) id = nextFromDeck();
   activeCat = "all"; query = ""; $("q").value = "";
   renderChips(); renderGrid();
-  openStory(Math.floor(Math.random() * currentList.length));
-};
+  openStoryById(id);
+}
+$("surprise").onclick = dealStory;
+$("dealAnother").onclick = dealStory;
 
 /* ---------- boot ---------- */
 STORIES.forEach((s, i) => { s.n = i + 1; });
-renderChips(); renderGrid(); renderLedger();
-if (location.hash.startsWith("#s/")) {
-  const id = location.hash.slice(3);
-  const idx = currentList.findIndex(s => s.id === id);
-  if (idx >= 0) openStory(idx, false);
-}
+renderChips(); renderGrid(); renderLedger(); renderFeatured(); renderAbout();
+const startId = storyIdFromHash(location.hash);
+if (startId) openStoryById(startId);
+// A story link followed from elsewhere on the page, or typed into the address bar.
+window.addEventListener("hashchange", () => {
+  const id = storyIdFromHash(location.hash);
+  if (id) openStoryById(id);
+  else if (openIdx >= 0 && !location.hash) closeStory();
+});
 </script>

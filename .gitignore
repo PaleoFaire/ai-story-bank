@@ -15,3 +15,9 @@ proof.html
 # one of them into a public repo.
 AI Story Bank - *.md
 aiopportunities.org - *.md
+
+# Drafts and the .docx build script for the "One Good AI Story a Day" series.
+# They live in this folder so they survive scratchpad wipes, but they are not
+# part of the site, and `git add -A` (see above) would publish them.
+daily/
+daily-build.js
